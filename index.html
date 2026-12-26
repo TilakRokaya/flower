@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1026">
+<meta name="description" content="A small story about a flower someone planted for you.">
+<title>Someone Planted This For You</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23F2B8C0'%3E%3Ccircle cx='16' cy='9' r='6'/%3E%3Ccircle cx='23' cy='15' r='6'/%3E%3Ccircle cx='20' cy='23' r='6'/%3E%3Ccircle cx='12' cy='23' r='6'/%3E%3Ccircle cx='9' cy='15' r='6'/%3E%3C/g%3E%3Ccircle cx='16' cy='17' r='4' fill='%23F6C667'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-DdrYPMdU.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CmowphGP.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="still" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+
+<nav class="tools" aria-label="Scene controls">
+  <button id="sound" type="button" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="sound-label">Sound off</span></button>
+  <a id="skip" href="#end">Skip</a>
+</nav>
+
+<main id="story">
+  <h1 class="line" id="l1">Someone planted this for you.</h1>
+  <p class="line" id="l2">They never knew if you would see it.</p>
+  <p class="line" id="l3">They only hoped it would be a beautiful day.</p>
+  <p class="line" id="l5">Nothing loved is ever really gone.</p>
+  <section class="line" id="l6" tabindex="-1">
+    <p id="note" hidden></p>
+    <h2>Who will you plant one for?</h2>
+    <a id="send" href="#shop">Send a flower</a>
+    <p class="hint" id="hint">Touch the field to plant another</p>
+  </section>
+  <div id="track" aria-hidden="true"></div>
+  <section id="shop" aria-labelledby="shop-title">
+    <div class="shop-bar"><a id="replay" href="#story">Watch the story again</a><button id="cart-open" type="button">Cart<span id="cart-count">0</span></button></div>
+    <div class="shop-in">
+      <h2 id="shop-title" tabindex="-1">Send a flower</h2>
+      <p class="lead">Pick the one that feels like them.</p>
+      <ul id="products"></ul>
+      <div class="gift"><div><h2>Send the story too</h2><p>Make a free link with your name and a few words. They will watch the flower grow, planted by you.</p></div><button id="gift-open" type="button">Make a link</button></div>
+    </div>
+    <p id="cart-live" class="sr" role="status"></p>
+  </section>
+</main>
+<div id="cue" aria-hidden="true">Scroll slowly</div>
+
+<dialog id="cart" aria-labelledby="cart-title">
+  <div class="cart-head"><h2 id="cart-title">Your cart</h2><button id="cart-close" type="button">Close</button></div>
+  <p id="cart-empty">Nothing here yet. Add a bouquet and it will wait for you.</p>
+  <ul id="cart-items"></ul>
+  <div id="cart-foot"><p><span>Subtotal</span><span id="cart-total"></span></p><button id="checkout" type="button">Checkout</button><div id="cart-status" role="status"></div></div>
+</dialog>
+
+<dialog id="gift" aria-labelledby="gift-title">
+  <form id="gift-form">
+    <h2 id="gift-title">Plant one for someone</h2>
+    <label>Your name <input id="g-from" name="from" maxlength="40" autocomplete="off" required></label>
+    <label>A few words for them <textarea id="g-note" name="note" maxlength="160" rows="3"></textarea></label>
+    <p class="small">Your words travel inside the link itself. Nothing is stored.</p>
+    <div class="row">
+      <button type="submit">Make the link</button>
+      <button type="button" id="g-close" class="quiet">Close</button>
+    </div>
+    <div id="g-out" hidden>
+      <label>Send them this <input id="g-link" readonly></label>
+      <button type="button" id="g-copy">Copy link</button>
+      <p id="g-status" class="small" role="status"></p>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
